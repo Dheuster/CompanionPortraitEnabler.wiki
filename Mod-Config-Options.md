@@ -1,5 +1,3 @@
-# Mod Config Options
-
 After installing the mod, when you run WOTR, the mod will create a config file for the mod located at:
 
 ```
