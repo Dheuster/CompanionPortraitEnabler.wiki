@@ -4,7 +4,7 @@
 
 <h3 align="center">QUICK SUMMARY</h3>
 
-Mod allows easy customization of any NPC or Party Member portrait while also providing advanced features for companions such as custom avatar (body model) support, and user defined rules for deciding when portraits/avatars should display.
+Mod allows easy portrait customization of any NPC or Party Member while also providing advanced features for companions such as custom avatars (body models) and user defined rules for deciding when portraits/avatars should display.
 
 
 <hr>
@@ -17,6 +17,7 @@ Table of Contents
 5. <a href="#Settings">Settings</a><br>
 6. <a href="#BodyJsonFormat">Body.json Format</a><br>
 7. <a href="#RuleJsonFormat">Rule.json Format</a><br>
+8. <a href="#RuleProperties">Rule Properties</a><br>
 <a id="Overview"/>
 <hr>
 <h3>I. > > > > Overview</h3>
@@ -552,5 +553,10 @@ In Progress (give me a few more hours...)
 <hr>
 <h3>VIII. > > > > Rule Properties</h3>
 <hr>
-Here is a general listing of the available properties. For a full detail of what each is and its value possibilities, see the appendix (Coming soon!).
+Here is a general listing of the available properties. For a full detail of what each is and its value possibilities, see the appendix
+
+`
+In Progress (give me a few more hours...)
+` 
+
 
