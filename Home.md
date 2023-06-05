@@ -766,8 +766,8 @@ When the property applies to a string or a value that is one of a limited set of
 
     { "prop" : "PROPERTY_NAME", "cond" : "any",     "value" : "STRING1,STRING2,STRING3",  "next" : "and" }
     { "prop" : "PROPERTY_NAME", "cond" : "all",     "value" : "STRING1,STRING2,STRING3",  "next" : "and" }
-    { "prop" : "PROPERTY_NAME", "cond" : "notany",  "value" : "STRING1,STRING2,STRING3",  "next" : "and" }
-    { "prop" : "PROPERTY_NAME", "cond" : "notall",  "value" : "STRING1,STRING2,STRING3",  "next" : "and" }
+    { "prop" : "PROPERTY_NAME", "cond" : "nany",    "value" : "STRING1,STRING2,STRING3",  "next" : "and" }
+    { "prop" : "PROPERTY_NAME", "cond" : "nall",    "value" : "STRING1,STRING2,STRING3",  "next" : "and" }
 
 1. <b>prop:</b>
 
@@ -786,12 +786,10 @@ When the property applies to a string or a value that is one of a limited set of
 
     With Strings and Sets, valid values also include:
 
-    `any - If 1 value is supplied, true means the actual set/value includes it.`<br>
-    `      if 2+ values are supplied, true means at least 1 value was found.   `<br>
-    `all - If 1 value is supplied, true means the actual set/value includes it `<br>
-    `      if 2+ values are supplied, true means all values were present.      `<br>
-    `notany - None of the values supplied were found in the actual set         `<br>
-    `notall - At least 1 of the values supplied was not found in the actual set`<br>
+    `any - At least 1 of the values supplied was not found in the actual set   `<br>
+    `all - All values supplied were found in the actual set                    `<br>
+    `nany - Not Any : None of the values supplied were found in the actual set `<br>
+    `nall - Not All : At least 1 of the values supplied was not found          `<br>
 
     <i>Notes:<br>
     `Booleans work with the numeric value condition values above, however false`<br>
@@ -859,10 +857,259 @@ With bodies, I tend to just make additional rules as the body.json files are sma
 <hr>
 <h3>VIII. Rule Properties</h3>
 <hr>
-Here is a general listing of the available properties. For a full detail of what each is and its value possibilities, see the appendix
+Here is a general listing of the available properties. For a full detail of what each is and its value possibilities, see the appendix<br>
+<br>
+<b>A. Health Related:</b>
 
-`
-In Progress (give me a few more hours...)
-` 
+* HP_Base
+    * HPBASE
+*HP_Max
+    * HPMAX
+* HP_Mod
+    * HPMOD
+* HP
+    * HITPOINTS
+    * HIT_POINTS
+* HP_Percent
+    * HPPERCENT
+    * HITPOINTPERCENT
+    * HIT_POINT_PERCENT
 
+<b>B. Attributes</b>
 
+* Str
+    * STRENGTH
+* Dex
+    * DEXTERITY
+* Con
+    * CONSTITUTION
+* Int
+    * INTELLIGENCE
+* Wis
+    * WISDOM
+* Chr
+    * CHARISMA
+* Str_Base
+    * STRBASE
+    * STRENGTH_BASE
+    * STRENGTHBASE
+* Dex_Base
+    * DEXBASE
+    * DEXTERITY_BASE
+    * DEXTERITYBASE
+* Con_Base
+    * CONBASE
+    * CONSTITUTION_BASE
+    * CONSTITUTIONBASE
+* Int_Base
+    * INTBASE
+    * INTELLIGENCE_BASE
+    * INTELLIGENCEBASE
+* Wis_Base
+    * WISBASE
+    * WISDOM_BASE
+    * WISDOMBASE
+* Chr_Base
+    * CHRBASE
+    * CHARISMA_BASE
+    * CHARISMABASE
+
+<b>C. Saves</b>
+
+* Fort
+    * FORTITUDE
+* Will
+    * WILLPOWER
+* Reflex
+* Fort_Base
+    * FORTBASE
+    * FORTITUDE_BASE
+    * FORTITUDEBASE
+* Will_Base
+    * WILLBASE
+    * WILLPOWER_BASE
+    * WILLPOWERBASE
+* Reflex_Base
+    * REFLEXBASE
+
+<b>D. Skills</b>
+
+* Mobility
+* Athletics
+* Perception
+* Thievery
+* LoreNature
+* LORE_NATURE
+* KnowledgeArcana
+    * KNOWLEDGE_ARCANA
+    * KNOWLEDGE_ARCANE
+    * KNOWLEDGEARCANE
+* Persuasion
+* Stealth
+* UseMagicDevice
+    * USE_MAGIC_DEVICE
+    * USE_DEVICE
+    * USEDEVICE
+* LoreReligion
+    * LORE_RELIGION
+* KnowledgeWorld
+    * KNOWLEDGE_WORLD
+* Mobility_Base
+    * MOBILITYBASE
+* Athletics_Base
+    * ATHLETICSBASE
+* Perception_Base
+    * PERCEPTIONBASE
+* Thievery_Base
+    * THIEVERYBASE
+* LoreNature_Base
+    * LORE_NATURE_BASE
+    * LORENATUREBASE
+* KnowledgeArcana_Base
+    * KNOWLEDGE_ARCANA_BASE
+    * KNOWLEDGE_ARCANE_BASE
+    * KNOWLEDGEARCANE_BASE
+    * KNOWLEDGEARCANABASE
+    * KNOWLEDGEARCANEBASE
+* Persuasion_Base
+    * PERSUASIONBASE
+* Stealth_Base
+    * STEALTHBASE
+* UseMagicDevice_Base
+    * USE_MAGIC_DEVICE_BASE
+    * USEMAGICDEVICEBASE
+* LoreReligion_Base
+    * LORE_RELIGION_BASE
+    * LORERELIGIONBASE
+* KnowledgeWorld_Base
+    * KNOWLEDGE_WORLD_BASE
+    * KNOWLEDGEWORLDBASE
+
+<b>E. Misc</b>
+
+* AC
+    * ARMOR_CLASS
+    * ARMORCLASS
+* AC_Base
+    * ACBASE
+    * ARMOR_CLASS_BASE
+    * ARMORCLASS_BASE
+    * ARMORCLASSBASE
+* AC_TOUCH
+    * ACTOUCH
+    * ARMOR_CLASS_TOUCH
+    * ARMORCLASS_TOUCH
+    * ARMORCLASSTOUCH
+* AC_FLATFOOTED
+    * AC_FLAT_FOOTED
+    * ACFLATFOOTED
+    * ARMOR_CLASS_FLAT_FOOTED
+    * ARMOR_CLASS_FLATFOOTED
+    * ARMORCLASS_FLATFOOTED
+    * ARMORCLASSFLATFOOTED
+* Initiative
+* Initiative_Base
+    * INITIATIVEBASE
+* Speed
+* Speed_Base
+    * SPEEDBASE
+* Corruption
+* Corruption_Max
+    * CORRUPTIONMAX
+* Corruption_Percent
+    * CORRUPTIONPERCENT
+* InCombat
+    * IN_COMBAT
+    * INCOMBAT
+* IsNaked
+    * IS_NAKED
+    * ISNAKED
+* UsingDefaultEquipment
+    * USING_DEFAULT_EQUIPMENT
+    * USINGDEFAULTEQUIPMENT
+
+<b>F. Level/Class</b>
+
+* XP
+    * EXPERIENCE
+    * EXPERIENCE_POINTS
+    * EXPERIENCEPOINTS
+* Level_Base
+    * LEVELBASE
+* Level
+
+<b>G. Validated Properties (Well known values)</b>
+
+* PrimaryClassCategory
+    * PRIMARY_CLASS_CATEGORY
+    * PRIMARYCLASS_CATEGORY
+    * PRIMARY_CATEGORY
+    * PRIMARYCATEGORY
+* SecondaryClassCategory
+    * SECONDARY_CLASS_CATEGORY
+    * SECONDARYCLASS_CATEGORY
+    * SECONDARY_CATEGORY
+    * SECONDARYCATEGORY
+* PrimaryClassArchType
+    * PRIMARY_CLASS_ARCH_TYPE
+    * PRIMARY_CLASS_ARCHTYPE
+    * PRIMARYCLASS_ARCH_TYPE
+    * PRIMARYCLASS_ARCHTYPE
+    * PRIMARY_ARCH_TYPE
+    * PRIMARY_ARCHTYPE
+    * PRIMARYARCHTYPE
+* SecondaryClassArchType
+    * SECONDARY_CLASS_ARCH_TYPE
+    * SECONDARY_CLASS_ARCHTYPE
+    * SECONDARYCLASS_ARCH_TYPE
+    * SECONDARYCLASS_ARCHTYPE
+    * SECONDARY_ARCH_TYPE
+    * SECONDARY_ARCHTYPE
+    * SECONDARYARCHTYPE
+* Race
+* Civility
+* Morality
+* Alignment
+* Acuity
+* Size
+* Size_Base
+    * SIZEBASE
+
+<b>H. Unvalidated Properties (Unknown/Dynamic values)</b>
+
+* Facts
+* Buffs
+* SharedStash
+    * SHARED_STASH
+    * STASH
+* Inventory
+* EquippedArmor
+    * EQUIPTARMOR
+    * EQUIPPED_ARMOR
+    * EQUIPT_ARMOR
+* EquippedWeapons
+    * EQUIPTWEAPONS
+    * EQUIPPED_WEAPONS
+    * EQUIPT_WEAPONS
+* EquippedRings
+    * EQUIPTRINGS
+    * EQUIPPED_RINGS
+    * EQUIPT_RINGS
+* EquippedNecklaces
+    * EQUIPTNECKLACES
+    * EQUIPPED_NECKLACES
+    * EQUIPT_NECKLACE
+* Equipped
+    * EQUIPT
+* ActiveQuests
+    * ACTIVEQUEST
+    * ACTIVE_QUEST
+    * ACTIVE_QUESTS
+* CompletedQuests
+    * COMPLETED_QUESTS
+* FailedQuests
+    * FAILED_QUESTS
+* KnownQuests
+    * KNOWN_QUESTS
+* Dialog
+* Area
