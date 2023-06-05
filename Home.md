@@ -863,7 +863,7 @@ Here is a general listing of the available properties. For a full detail of what
 
 * HP_Base
     * HPBASE
-*HP_Max
+* HP_Max
     * HPMAX
 * HP_Mod
     * HPMOD
@@ -939,7 +939,7 @@ Here is a general listing of the available properties. For a full detail of what
 * Perception
 * Thievery
 * LoreNature
-* LORE_NATURE
+    * LORE_NATURE
 * KnowledgeArcana
     * KNOWLEDGE_ARCANA
     * KNOWLEDGE_ARCANE
