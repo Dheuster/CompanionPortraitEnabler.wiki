@@ -699,13 +699,57 @@ In other words, you only need to define a standardOutfit and the other two outfi
 
 <b>D. Nudity:</b>
 
-If you want a portrait pak that allows nudity, define minimalOutfits without underwear. Note that CPE will add undergarments by default as the "avoidNudity" setting is true by default. So omitting underwear is simply giving users control over what they are comfortable seeing. You can also choose to take that choice away from them by including underwear in your minimalOutfit for all or some of the companions. For example, in Attractive Companions for CPE, I included underwear for Ember as the mod portrays her as a little girl, but I omit underwear/allow nudity for everyone else. 
+If you want a portrait pak that allows nudity, define minimalAppearance without underwear. Note that CPE will add undergarments by default as the "avoidNudity" setting is true by default. So omitting underwear is simply giving users control over what they are comfortable seeing. You can also choose to take that choice away from them by including underwear in your minimalOutfit for all or some of the companions. For example, in Attractive Companions for CPE, I included underwear for Ember as the mod portrays her as a little girl, but I omit underwear/allow nudity for everyone else. 
 
 <a id="RuleJsonFormat"/>
 <hr>
-<h3>VII. > > > > Rule.json files</h3>
+<h3>VII. Rule.json files</h3>
 <hr>
-I think people learn best from examples, so lets start with a fully populated Body.json file:
+I think people learn best from examples, so lets start with one. Suppose we have 2 portraits for an NPC. One has a helmet with the visor up so we can see the NPC's face. The other has a helmet with the visor down, something you might expect when entering combat. We want the portrait to gain a red-tint as their health drops. We need two portrait and two rules. One for during combat and one for outside combat. So here is a rule.json we might create to show the visor up (during combat) and injured:
+
+    {
+      "comment": "NPC has less then 50% health remaining and is in combat",
+      "conditions": [
+        {"prop":"InCombat",     "cond":"eq",    "value":"1"   },
+        {"prop":"HP_Percent",   "cond":"lte",   "value":"50"  }
+      ]
+    }
+
+A different rule.json for when the health is low AND the npc is no longer in combat:
+
+    {
+      "comment": "NPC has less then 50% health remaining and is not in combat",
+      "conditions": [
+        {"prop":"InCombat",     "cond":"eq",    "value":"0"   },
+        {"prop":"HP_Percent",   "cond":"lte",   "value":"50"  }
+      ]
+    }
+
+A. Structure of a Rule:
+
+    {
+       "comment": "Some Comment",
+       "conditions": [ {condition},{condition},{condition},... ]
+    }
+
+1. <b>rule:</b>
+
+    In json, an Object such as a Rule or a Condition is surrounded by curly brackets. "{" and "}". The rule.json file contains exactly 1 rule which is why it starts with "{" and ends with a (matched) "}". Each rule has 2 sub-elements. An optional comment and a list of conditions. 
+
+2. <b>comment:</b>
+
+    An optional human description to help summarize what the overall rule represents. Very usefull with larger more complex rules that are not easy to deduce at a glance.
+
+3. <b>conditions:</b>
+
+    Parent container for all the conditions. In json, an ordered list of elements is surrounded by square brackets. "[" and "]". Each internal condition is its own object and thus gets it own pair of curly brackets separated by commas. 
+
+
+
+
+So lets look at the basic structure above:
+
+with a fully populated rule.json file:
 
 `
 In Progress (give me a few more hours...)
@@ -713,7 +757,7 @@ In Progress (give me a few more hours...)
 
 <a id="RuleProperties"/>
 <hr>
-<h3>VIII. > > > > Rule Properties</h3>
+<h3>VIII. Rule Properties</h3>
 <hr>
 Here is a general listing of the available properties. For a full detail of what each is and its value possibilities, see the appendix
 
