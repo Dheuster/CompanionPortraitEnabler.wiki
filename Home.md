@@ -705,7 +705,12 @@ If you want a portrait pak that allows nudity, define minimalAppearance without 
 <hr>
 <h3>VII. Rule.json files</h3>
 <hr>
-I think people learn best from examples, so lets start with one. Suppose we have 2 portraits for an NPC. One has a helmet with the visor up so we can see the NPC's face. The other has a helmet with the visor down, something you might expect when entering combat. We want the portrait to gain a red-tint as their health drops. We need two portrait and two rules. One for during combat and one for outside combat. So here is a rule.json we might create to show the visor up (during combat) and injured:
+
+<b>A. Example</b>
+
+I think people learn best from examples, so lets start with one. 
+
+Suppose we have 2 portraits for an NPC. One has a helmet with the visor up so we can see the NPC's face. The other has a helmet with the visor down, something you might expect when entering combat. We want the portrait to gain a red-tint as their health drops. We need two portrait and two rules. One for during combat and one for outside combat. So here is a rule.json we might create to show the visor up (during combat) and injured:
 
     {
       "comment": "NPC has less then 50% health remaining and is in combat",
@@ -725,14 +730,14 @@ A different rule.json for when the health is low AND the npc is no longer in com
       ]
     }
 
-A. Structure of a Rule:
+<b>B. Structure of a Rule:</b>
 
     {
        "comment": "Some Comment",
        "conditions": [ {condition},{condition},{condition},... ]
     }
 
-1. <b>rule:</b>
+1. <b>rule (parent):</b>
 
     In json, an Object such as a Rule or a Condition is surrounded by curly brackets. "{" and "}". The rule.json file contains exactly 1 rule which is why it starts with "{" and ends with a (matched) "}". Each rule has 2 sub-elements. An optional comment and a list of conditions. 
 
@@ -744,16 +749,111 @@ A. Structure of a Rule:
 
     Parent container for all the conditions. In json, an ordered list of elements is surrounded by square brackets. "[" and "]". Each internal condition is its own object and thus gets it own pair of curly brackets separated by commas. 
 
+<b>C. Structure of a Condition:</b>
 
+Conditions take two forms depending on the property.
 
+When the property is a ranged int VALUE, the form is:
 
-So lets look at the basic structure above:
+    { "prop" : "PROPERTY_NAME", "cond" : "eq",  "value" : "NUMERIC_VALUE",  "next" : "and" }
+    { "prop" : "PROPERTY_NAME", "cond" : "lt",  "value" : "NUMERIC_VALUE",  "next" : "and" }
+    { "prop" : "PROPERTY_NAME", "cond" : "gt",  "value" : "NUMERIC_VALUE",  "next" : "and" }
+    { "prop" : "PROPERTY_NAME", "cond" : "lte", "value" : "NUMERIC_VALUE",  "next" : "and" }
+    { "prop" : "PROPERTY_NAME", "cond" : "gte", "value" : "NUMERIC_VALUE",  "next" : "and" }
+    { "prop" : "PROPERTY_NAME", "cond" : "neq", "value" : "NUMERIC_VALUE",  "next" : "and" }
 
-with a fully populated rule.json file:
+When the property applies to a string or a value that is one of a limited set of values, the form is:
 
-`
-In Progress (give me a few more hours...)
-` 
+    { "prop" : "PROPERTY_NAME", "cond" : "any",     "value" : "STRING1,STRING2,STRING3",  "next" : "and" }
+    { "prop" : "PROPERTY_NAME", "cond" : "all",     "value" : "STRING1,STRING2,STRING3",  "next" : "and" }
+    { "prop" : "PROPERTY_NAME", "cond" : "notany",  "value" : "STRING1,STRING2,STRING3",  "next" : "and" }
+    { "prop" : "PROPERTY_NAME", "cond" : "notall",  "value" : "STRING1,STRING2,STRING3",  "next" : "and" }
+
+1. <b>prop:</b>
+
+    The name of the property. A basic listing of all recognized properties (and aliases) can be found in the Rule Properties section below. If a property is not in that list, the rule will be rejected as a whole.
+
+2. <b>cond:</b>
+
+    With numeric values, valid values include:
+
+    `eq  - Equal                                                               `<br>
+    `lt  - Less Than                                                           `<br>
+    `gt  - Greater Than                                                        `<br>
+    `lte - Less Than or Equal to                                               `<br>
+    `gte - Greater Than or Equal to                                            `<br>
+    `neq - Not Equal To                                                        `<br>
+
+    With Strings and Sets, valid values also include:
+
+    `any - If 1 value is supplied, true means the actual set/value includes it.`<br>
+    `      if 2+ values are supplied, true means at least 1 value was found.   `<br>
+    `all - If 1 value is supplied, true means the actual set/value includes it `<br>
+    `      if 2+ values are supplied, true means all values were present.      `<br>
+    `notany - None of the values supplied were found in the actual set         `<br>
+    `notall - At least 1 of the values supplied was not found in the actual set`<br>
+
+    <i>Notes:<br>
+    `Booleans work with the numeric value condition values above, however false`<br>
+    `translates to 0 and true translates to 1. So there is limited utility in  `<br>
+    `conditions other than "eq" and "neq"                                      `<br> 
+
+3. <b>value:</b>
+
+    * Values are always quoted, even when they are booleans, ints or floats. 
+    * Numeric values are generally not validated, however if an invalid value is supplied, then the rule will simply never trigger. See the appendix for valid value ranges.
+    * Some string values are validated when they represent values of a well known limited set (like alignment, size, acuity or race). If a string value is supplied for a property with a well known value set and it fails validation, the rule is rejected. See the appendix to identify properties with well known value sets. 
+    * If a string value is supplied for a property with a larger, unknown value set (such as Facts, Dialogs, Buffs, Quests, Inventory or any of the Equipped sets), the value is not validated. However if you provide an invalid/mispelled value, then the rule will simply never trigger.
+    * In the case of strings and sets, you can provide mulitple values to test against by providing a comma separated list of values. For example, maybe you want to use a specific casual portrait/outfit in a list of areas that are well known safe-zones. 
+
+4. <b>next:</b>
+
+    Next can have 1 of two values:
+
+    `and                                                                       `<br>
+    `or                                                                        `<br>
+
+    It determines how the condition interacts with the following condition. It defaults to "and" which is why it typically is omitted as you don't need to include it if you are happy with its default value. Creating a single rule that fires under multiple circumstances using 'or' can be done, but it is also complicated. We will walk through it in the next section, but typically the same outcome can be achieved by simply having multiple rules. 
+
+<b>D. Advanced Conditions using Disjuction Groups</b>
+
+In the previous section, we mentioned the "next" property and how you can link 2 conditions together with an "or". This is a logical "or" and what some refer to as a disjunction. 
+
+To keep the rule engine simple and fast, or-based conditions are grouped together first. So for example, suppose we have:
+
+    A AND B OR C AND D
+
+The rule engine in the mod will group the ors together. Thus this will be evaluated as:
+
+    A AND (B OR C) AND D
+
+So what do you do if you want or need:
+
+    (A AND B) OR (C AND D)
+
+Users can achieve this in one of two ways. 
+
+<u>Method 1: The hard way</u>
+
+The first way is to use the distributive property to convert the condition:
+
+    |------------------|  
+    |------------v     v  
+    (A AND B) OR (C AND D)
+           |------^     ^ 
+           |------------| 
+
+The above breaks out into:
+
+    (A OR C) AND (A OR D) AND (B OR C) AND (B OR D)
+
+So instead of 4 conditions with an "or" for the "next" of the second condition, you would have 8 conditions where you alternate "or"/"and" and repeat each condition twice. 
+
+<u>Method 2: The easy way</u>
+
+Recall the rule engine tries a rule and if it fails it moves on to the next alpha-numeric rule file/directory. So defining 2 separate rules where the first is (a and b) and the second is (c and d)... that is basically the same as (a and b) or (c and d). However you end up repeating the content twice.  
+
+With bodies, I tend to just make additional rules as the body.json files are small. So a few duplicates is no big deal. But with portraits, I would consider making the larger, more complicate condition so that the pak needs fewer duplicates of the same portrait. Note that modern day compression progtams like 7-zip will notice if a file is included multuple times and it will be compressed out. So the distro isn't affected that much, but the extracted pak will need more space on the users computer. So do you take up more space on the users hard drive or do you strain the CPU with more complicated rules and conditions. Choices, choices... 
 
 <a id="RuleProperties"/>
 <hr>
