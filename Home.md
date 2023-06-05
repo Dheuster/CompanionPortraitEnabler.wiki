@@ -20,7 +20,7 @@ Table of Contents
 8. <a href="#RuleProperties">Rule Properties</a><br>
 <a id="Overview"/>
 <hr>
-<h3>I. > > > > Overview</h3>
+<h3>I. Overview</h3>
 <hr>
 
 <b>A. Portraits:</b>
@@ -54,7 +54,7 @@ Table of Contents
 
 <a id="Installation"/>
 <hr>
-<h3>II. > > > > Installation</h3>
+<h3>II. Installation</h3>
 <hr>
 
 Typically one would install this just before or at the same time as an NPC Portrait Pak. 
@@ -89,7 +89,7 @@ More information regarding how to setup your own portraits for companions or def
 
 <a id="Details"/>
 <hr>
-<h3>III. > > > > Details : Portraits</h3>
+<h3>III. Details : Portraits</h3>
 <hr>
 
 By default, the mod monitors portrait requests made by the game engine. When one is detected, it checks the folder:
@@ -130,7 +130,7 @@ If all files are valid, they will be loaded and returned in place of the games n
 </i>
 
 <hr>
-<h3>III. > > > > Details : Bodies</h3>
+<h3>III. Details : Bodies</h3>
 <hr>
 
 Following the same process as above, if a portrait folder contains a body.json, the contents are parsed and an attempt is made to apply the appearance to the associated NPC.
@@ -152,7 +152,7 @@ This includes the current body.json for each party member as well as files detai
 A more comprehensive listing of body file format and properties can be below. 
 
 <hr>
-<h3>III. > > > > Details : Rules</h3>
+<h3>III. Details : Rules</h3>
 <hr>
 
 If a portrait request is made and the associated NPC is a member of the party (either traveling with you or not), after processing the portrait folder, the mod will search for sub-folders containing rules. 
@@ -222,7 +222,7 @@ A more comprehensive listing of recognized rule properties and rule file format 
 
 <a id="AdvancedInstallation"/>
 <hr>
-<h3>IV. > > > > Advanced Installation</h3>
+<h3>IV. Advanced Installation</h3>
 <hr>
 
 Here we walk you through an alternative way to install the mod that sidesteps some of the issues that users have with things like folder creation or conflicts with other mods.
@@ -323,7 +323,7 @@ Here we walk you through an alternative way to install the mod that sidesteps so
 
 <a id="Settings"/>
 <hr>
-<h3>V. > > > > Settings</h3>
+<h3>V. Settings</h3>
 <hr>
 
 <b>A. Location</b>
@@ -530,14 +530,176 @@ Overrides take priority over Settings, but they are also normally minimal, only 
 
 <a id="BodyJsonFormat"/>
 <hr>
-<h3>VI. > > > > Body.json files</h3>
+<h3>VI. Body.json files</h3>
 <hr>
 
 I think people learn best from examples, so lets start with a fully populated Body.json file:
 
-`
-In Progress (give me a few more hours...)
-` 
+
+    {
+      "gender": "Female",
+      "raceName": "ElfRace",
+      "size": "Small",
+      "additionalScale": "0.09", 
+      "desiredScale": "0.84",
+      "equipItemsOnRecruit" : ["86270feb44b823a4ab4d6a1ac9f2d70b"],
+      "standardAppearance": [
+        {"name": "EE_Head02Ember_F_EL",       "assetId":"86f27fd89aeef2641b4202b34df99c86", "primaryColor": 0, "secondaryColor": 0 },
+        {"name": "EE_Brows02Ember_F_EL",      "assetId":"e1889a03b6d90c04eacd2ce26d18eb0d", "primaryColor": 9, "secondaryColor": 0 },
+        {"name": "EE_Hair01LongEmber_F_EL",   "assetId":"304b84351ffbde24190e56724178df5b", "primaryColor": 9, "secondaryColor": 0 },
+        {"name": "EE_Body01_F_EL",            "assetId":"86acde9747d561649919dd1117cd858c", "primaryColor": 0, "secondaryColor": 0 },
+        {"name": "EE_UnderwearNormal_F_Any",  "assetId":"14f8645017b27e441adc9a15b2b6e874", "primaryColor": 0, "secondaryColor": 0 },
+        {"name": "EE_Scars01Ember_U_EL",      "assetId":"a5ce3d53774ed6844a64f25820d82b3b", "primaryColor": 0, "secondaryColor": 0 },
+        {"name": "EE_EmberOutfit_F_Any",      "assetId":"cc13360245c272c4f96a1c830ca30e38", "primaryColor": -1,"secondaryColor": -1},
+        {"name": "EE_WitchAccessories_F_Any", "assetId":"92142bab58db84343b9d5b4707e4abbd", "primaryColor": -1,"secondaryColor": -1}
+      ],
+      "minimalAppearance" : [
+        {"name": "EE_Head02Ember_F_EL",       "assetId":"86f27fd89aeef2641b4202b34df99c86", "primaryColor": 0, "secondaryColor": 0 },
+        {"name": "EE_Brows02Ember_F_EL",      "assetId":"e1889a03b6d90c04eacd2ce26d18eb0d", "primaryColor": 9, "secondaryColor": 0 },
+        {"name": "EE_Hair01LongEmber_F_EL",   "assetId":"304b84351ffbde24190e56724178df5b", "primaryColor": 9, "secondaryColor": 0 },
+        {"name": "EE_Body01_F_EL",            "assetId":"86acde9747d561649919dd1117cd858c", "primaryColor": 0, "secondaryColor": 0 },
+        {"name": "EE_UnderwearNormal_F_Any",  "assetId":"14f8645017b27e441adc9a15b2b6e874", "primaryColor": 0, "secondaryColor": 0 },
+        {"name": "EE_Scars01Ember_U_EL",      "assetId":"a5ce3d53774ed6844a64f25820d82b3b", "primaryColor": 0, "secondaryColor": 0 }
+      ],
+      "defaultAppearance": [
+        {"name": "EE_Head02Ember_F_EL",       "assetId":"86f27fd89aeef2641b4202b34df99c86", "primaryColor": 0, "secondaryColor": 0 },
+        {"name": "EE_Brows02Ember_F_EL",      "assetId":"e1889a03b6d90c04eacd2ce26d18eb0d", "primaryColor": 9, "secondaryColor": 0 },
+        {"name": "EE_Hair01LongEmber_F_EL",   "assetId":"304b84351ffbde24190e56724178df5b", "primaryColor": 9, "secondaryColor": 0 },
+        {"name": "EE_Body01_F_EL",            "assetId":"86acde9747d561649919dd1117cd858c", "primaryColor": 0, "secondaryColor": 0 },
+        {"name": "EE_UnderwearNormal_F_Any",  "assetId":"14f8645017b27e441adc9a15b2b6e874", "primaryColor": 0, "secondaryColor": 0 },
+        {"name": "EE_Scars01Ember_U_EL",      "assetId":"a5ce3d53774ed6844a64f25820d82b3b", "primaryColor": 0, "secondaryColor": 0 },
+        {"name": "EE_EmberOutfit_F_Any",      "assetId":"cc13360245c272c4f96a1c830ca30e38", "primaryColor": -1,"secondaryColor": -1},
+        {"name": "EE_WitchAccessories_F_Any", "assetId":"92142bab58db84343b9d5b4707e4abbd", "primaryColor": -1,"secondaryColor": -1}
+      ],
+    }
+
+When the game starts up and the mod is processing these files, it doesn't have handles to the NPCs these appearances will be applied to. For that reason, some of the fields are INFORMATIONAL and provide hints to the mod about the target NPC. Other fields are control fields and affect what the appearance will look like. 
+
+<b>A. Informational Fields:</b>
+
+1. <b>gender:</b>
+
+    What is the gender of the original target NPC? At the moment the mod does not actually make use of this information, but I include it as I suspect I will need it in the future if I support visibleRace control values. This field does not control the gender of the NPC.
+
+2. <b>raceName:</b>
+
+    What is the name of the npc's original race? This is needed for size/scale calculations It also plays into some business logic if the original race has the natural ability to transform into 2 forms. (IE: Kitsune). This does not force a race onto the NPC, but is used to help the mod function properly. 
+
+    I may consider adding a control field called visibleRace in the future which would allow users to use a different race for appearance, even if the NPC was still officially considered their original race. But that isn't in version 1.0. 
+
+<b>B. Control Fields:</b>
+
+1. <b>size:</b>
+
+    The following size values are valid:
+
+    `Fine                                                                      `<br>
+    `Diminutive                                                                `<br>
+    `Tiny                                                                      `<br>
+    `Small                                                                     `<br>
+    `Medium                                                                    `<br>
+    `Large                                                                     `<br>
+    `Huge                                                                      `<br>
+    `Gargantuan                                                                `<br>
+    `Colossal                                                                  `<br>
+
+    So what does size mean?  Every NPC has a race and that race has a size category.  If a spell (or mod) changes an NPC's size, the game scales the NPC up by 100/66 or down by by 66/100 for each size category away from the races original/default size the NPC has become. 
+
+    Most races have a default size of Medium. But Half-Orcs start off as Large, Gnomes start off as small and Halflings start off as Tiny. So the impact of the size value depends on the target NPC's race. Setting a human to small will scale them down 66/100, but setting an orc to small 
+will scale them down 44/100 and setting a Gnome to small wont change them at all.
+
+2. <b>additionalScale:</b>
+
+    This is an additive amount that can be used to enlarge an NPC. The game engine always adds 1.0 to it. So "0.09" is the same as scaling an NPC by "1.09". Unlike size, this doesn't depend on the NPC's original race. In that regard it is a bit more generic and requires less knowledge to use. However, there is no way using this value alone to shrink an NPC. It can only be used to enlarge an NPC. So if the goal is to decrease an NPC's original size, you have to use some combination of Size and additionalScale to reach a desired value. 
+
+3. <b>desiredScale:</b>
+
+    This is an ease-of-use setting that effectively takes a desired scale, considers the race and sets the Size and Additional Scale values for you to hit the indicated value. It tries to keep additionalScale as small as possible as large values can cause mounting animation issues if the NPC attempts to ride animals. Most users should use this and avoid size and additionalScale.
+
+4. <b>equipItemsOnRecruit:</b>
+
+    When you first recruit an NPC, if they have no armor/robes, then the flag "Show Default Equipment" is automatically turned on for that NPC. You can avoid this by defining equipItemsOnRecruit.
+
+    When a newly recruited NPC has no armor/shirt (And only when that is true), this list of items is added to the NPC and equipped when you recruit them. 
+
+    Example:
+
+    `"equipItemsOnRecruit" : [                                                 `<br>
+    `  "598540b85673d984a8d45effcadda93f",                                       `<br>
+    `  "dfcc9dc3411234d4a902960a7e00d669"                                        `<br>
+    `]                                                                         `<br>
+    
+    The first item above is the ID for the PADDED ARMOR and the second is the ID for the CLOAK OF DISGUISE. The items must be valid for the NPC's class or the equip will fail. You can discover item IDs by looking at the Party_Info.json file that is generated in the Portrtaits/npcSnapshots folder. 
+
+    <u>Common items to use:</u>
+
+    `ARMOR COMPATIBLE                                                          `<br>
+    `============                                                              `<br>
+    `[0AC][HARAMAKI +2     ] (86270feb44b823a4ab4d6a1ac9f2d70b)                `<br>
+    `                                                                          `<br>
+    `LIGHT ARMOR:                                                              `<br>
+    `============                                                              `<br>
+    `[1AC][PADDED ARMOR    ] (598540b85673d984a8d45effcadda93f)                `<br>
+    `[2AC][PADDED ARMOR +1 ] (c18cd5b70b611104393f06301e237060)                `<br>
+    `[2AC][LEATHER ARMOR   ] (9f76e9a3353e914479c5ddb4b4a82fb4)                `<br>
+    `[3AC][LEATHER ARMOR +1] (18c627302593ab142bb8219525e1aed1)                `<br>
+    `[3AC][STUD-LEATHER    ] (afbe88d27a0eb544583e00fa78ffb2c7)                `<br>
+    `[4AC][STUD-LEATHER +1 ] (af51a42724e27474c89d9d61392e09f4)                `<br>
+    `[4AC][CHAINSHIRT      ] (c65f6fc979d5556489b20e478189cbdd)                `<br>
+    `[5AC][CHAINSHIRT +1   ] (91bf657f26eb80f4ba05b0b8440b1e8c)                `<br>
+    `                                                                          `<br>
+    `MEDIUM ARMOR:                                                             `<br>
+    `=============                                                             `<br>
+    `[4AC][HIDE ARMOR      ] (385be51e5706a55418384f70d8341371)                `<br>
+    `[5AC][HIDE ARMOR +1   ] (45e86ae29df5f4b48a66da15fde62217)                `<br>
+    `[5AC][SCALEMAIL       ] (d7963e1fcf260c148877afd3252dbc91)                `<br>
+    `[6AC][SCALEMAIL +1    ] (c147f25768aa5094e8494013aea3786b)                `<br>
+    `[6AC][BREASTPLATE     ] (9809987cc12d94545a64ff20e6fdb216)                `<br>
+    `[7AC][BREASTPLATE +1  ] (5041415db3e6c394a8b2173c39fd4ec4)                `<br>
+    `[6AC][CHAINMAIL       ] (02e9f83be5d1c5d4e927b5c44ed34840)                `<br>
+    `[7AC][CHAINMAIL +1    ] (dd3834fe3f48182438b59fd99675fd6c)                `<br>
+    `                                                                          `<br>
+    `HEAVY ARMOR:                                                              `<br>
+    `============                                                              `<br>
+    `[7AC][BANDED MAIL     ] (1638fa11f5af1814191cf6c05cdcf2b6)                `<br>
+    `[8AC][BANDED MAIL +1  ] (b277c8713472c3a4fb0f1e0ea6d6ed47)                `<br>
+    `[8AC][HALF-PLATE      ] (ed6bbd7ecd050c04690fe11d4c3b3f7d)                `<br>
+    `[9AC][HALF-PLATE +1   ] (65de3fcad4c01ac40bc8567f67901b5b)                `<br>
+    `[9AC][FULL PLATE      ] (559b0b6f194656c428c403a000ceee78)                `<br>
+    `[10 ][FULL PLATE +1   ] (ba780a9c1e5b0304892bd2bc0c22fe4d)                `<br>
+
+    <i>Notes:<BR>
+    `Typically I stick to HARAMAKI's (basically girdles) as they are one of the`<br>
+    `few simple clothing items that can be worn by anyone. Note that it still  `<br>
+    `counts as armor and thus may disable some abilities for some classes with `<br>
+    `armor restrictions.                                                       `<br>
+    </i>
+
+5. <b>standardAppearance:</b>
+
+    Item set for standard appearance. Equipped items will cover up or take the place of items in this appearance set. Each element has the following properties:
+    * Name : A hint provided for humans. The mod doesn't actually care what the name is (it is unused). 
+    * assetId : The ID of the resource within the game. The mod uses this to lookup the item within the games bundles. 
+    * primaryColor : Most EquipmentEntities have 2 textures that can be changed. You see this when you customize the colors of worn clothing for example. Acual meaning and valid value range varies from one equipmentEntity to the next, but in all cases it is a numerical offset. 
+    * secondaryColor : See primaryColor. SecondaryColor is simply a secondary/alternate texture associated with the model that has different values, typically involving aspects of the model that do not overlap. For example, a head may have a primary color that affects the eyes and a secondary color that affects the lips. 
+
+6. <b>minimalAppearance:</b>
+
+    Only used/shown when the NPC has no items in the armor/shirt/robe slot. Equipped items will cover up or take the place of items in this appearance set. Each element has additional properties. See standardAppearance above for a list and descriptions.
+
+7. <b>defaultAppearance:</b>
+
+    When a user activates the "Show Default Equipment" flag on an NPC, item slot equipment disappears and the NPC displays the class default appearance from character creation. This set overrides what the NPC looks like when that flag is on.
+
+<b>C. Outfit Selection:</b>
+
+If you only define one of the appearance sets above (standardAppearance,minimalAppearance,defaultAppearance), the other appearance sets will use the same items. If you define 2 apppearance sets and only 1 is missing, standardAppearance will be used unless it is the one missing inwhich case defaultAppearance will be used. 
+
+In other words, you only need to define a standardOutfit and the other two outfits are optional. 
+
+<b>D. Nudity:</b>
+
+If you want a portrait pak that allows nudity, define minimalOutfits without underwear. Note that CPE will add undergarments by default as the "avoidNudity" setting is true by default. So omitting underwear is simply giving users control over what they are comfortable seeing. You can also choose to take that choice away from them by including underwear in your minimalOutfit for all or some of the companions. For example, in Attractive Companions for CPE, I included underwear for Ember as the mod portrays her as a little girl, but I omit underwear/allow nudity for everyone else. 
 
 <a id="RuleJsonFormat"/>
 <hr>
