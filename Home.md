@@ -616,6 +616,8 @@ will scale them down 44/100 and setting a Gnome to small wont change them at all
 
     This is an ease-of-use setting that effectively takes a desired scale, considers the race and sets the Size and Additional Scale values for you to hit the indicated value. It tries to keep additionalScale as small as possible as large values can cause mounting animation issues if the NPC attempts to ride animals. Most users should use this and avoid size and additionalScale.
 
+    This is ALSO the only way to apply independent x,y,z scales to the NPC. If a single float is given, desiredScale assumes you want a uniform scale, But if 3 floats are give, the floats are applied independently to the x, y, z axis respectively. (x = width, y = hieght and z = depth. So if you want to make a dwarf look skinny and taller, you can apply a non-uniform scale with a value like "0.82,1.12,0.82".
+
 4. <b>equipItemsOnRecruit:</b>
 
     When you first recruit an NPC, if they have no armor/robes, then the flag "Show Default Equipment" is automatically turned on for that NPC. You can avoid this by defining equipItemsOnRecruit.
