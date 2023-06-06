@@ -15,9 +15,11 @@ Table of Contents
 3. <a href="#Details">Details</a><br>
 4. <a href="#AdvancedInstallation">Advanced Installation</a><br>
 5. <a href="#Settings">Settings</a><br>
-6. <a href="#BodyJsonFormat">Body.json Format</a><br>
-7. <a href="#RuleJsonFormat">Rule.json Format</a><br>
-8. <a href="#RuleProperties">Rule Properties</a><br>
+6. <a href="#Usage">Usage</a><br>
+7. <a href="#BodyJsonFormat">Body.json Format</a><br>
+8. <a href="#RuleJsonFormat">Rule.json Format</a><br>
+9. <a href="#RuleProperties">Rule Properties</a><br>
+10. <a href="#Uninstall">Uninstall</a><br>
 <a id="Overview"/>
 <hr>
 <h3>I. Overview</h3>
@@ -321,6 +323,7 @@ Here we walk you through an alternative way to install the mod that sidesteps so
 
 12. Done. When you start the game up, the mod will notice the missing directories and settings file and auto-create them. 
 
+
 <a id="Settings"/>
 <hr>
 <h3>V. Settings</h3>
@@ -528,9 +531,136 @@ The second file (CompanionPortraitEnabler_Overrides.json) is provided/controlled
 
 Overrides take priority over Settings, but they are also normally minimal, only including path info for where the pak's images can/will be found. 
 
+<a id="Usage"/>
+<hr>
+<h3>VI. Usage</h3>
+<hr>
+
+There are several ways to use this mod. 
+
+<b>A. Downloading and Installing Portrait Packs</b>
+    
+The most common use is to support other NPC Portrait Packs downloaded from the internet. Portraits take up a lot of space on your computer when extracted. So this mod was built around the assumption that most users will only want 1 portrait pack extracted at any given time. (Leaving the others in an archived state).
+
+If a portrait pack is designed for CPE, then it will be super simple to install: Drop the archive in the "Owlcat Games" folder, right click the file and select "Extract Here".  
+ 
+However not all portrait paks are made for CPE. In that case, you may have to setup the directory structure and place the portraits yourself. See the next section for details. 
+
+<b>B. Pick and Choose your own Portraits:</b>
+
+If you are using portraits that were not designed for CPE or if you are putting together your own portrait pak, there is a certain layout that CPE requires.
+
+1. Companion Folders
+
+    The mod expects all portraits to reside in a directory under the {WOTR_CONFIG_DIRECTORY}\Portraits. The mod is configured to use the sub-directory "πpcPortraits" by default. So if you haven't installed an NPC Portrait Pak, the mod will be looking for portraits under:
+
+    `{WOTR_CONFIG_DIRECTORY}\Portraits\πpcPortraits\    `
+
+    When setting up your own custom portraits, it is recommended to use the local default directory. One way to ensure an NPC Portrait Pak isn't interfering is to delete the following file if it exists: (or rename it)
+
+    `{WOTR_CONFIG_DIRECTORY}\Modifications\CompanionPortraitEnabler_Overrides.json`
+
+    This will cause the mod will go back to default behavior.  
+    
+    Here is a list of some well known NPC/Companions that the mod typically ends up intercepting:
+
+    `NPCS:                                                                       `<br>
+    `                                                                            `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Anevia_Portrait\                `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\GalfreyYoung_Portrait\          `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\MinaghoFemaleDemon_Portrait\    `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Staunton_Portrait\              `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\HulrunHumanInquisitor_Portrait\ `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Irabeth_Portrait\               `<br>
+    `                                                                            `<br>
+    `COMPANIONS:                                                                 `<br>
+    `                                                                            `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Arueshalae_Portrait\            `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\ArueshalaeEvil_Portrait\        `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Camellia_Portrait\              `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Daeran_Portrait\                `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Ember_Portrait\                 `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Greybor_Portrait\               `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Lann_Portrait\                  `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\NenioFox_Portrait\              `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\NenioHuman_Portrait\            `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Regill_Portrait\                `<br>
+    `{WOTR_CONFIG_FOLDER/\Portraits\πpcPortraits\Seelah_Portrait\                `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Sosiel_Portrait\                `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Wenduag_Portrait\               `<br>
+    `{WOTR_CONFIG_FOLDER}\Portraits\πpcPortraits\Woljif_Portrait\                `<br>
+
+    As I find time to actually play and complete the game, I will update this list 
+
+2. Packs (Paks)
+
+    An NPC Portrait Pack designed for CPE is likely to have npc portrait directories already exposed. Attractive Companions for CPE, the mods showcase pak, includes most (non-secret) companion options and a few NPCs that you meet early in the game. However that Pack is far from comprehensive.
+
+    One thing that separates a pak you install from the work you are doing locally on your own computer is the Config setting "PortraitHome". This is the property that controls the root directory that CPE uses when searching for portraits. Most portrait paks will overwrite the value with a locally installed "CompanionPortraitEnabler_Overrides.json" file that clobbers whatever you had before. 
+
+3. Discovery: 
+
+    Companion Portrait Enabler has a number of settings (outlined in the previous section) that cause the mod to output snapshot data to a special directory for review by the user. This is the primary way of obtaining information for use within body.json and rule.json files. You can also set "CreateMissingFolders" to "True". This will cause the mod to create folders for any requested portraits that don't exist. Note that the folders will be created in the current "PortraitHome" root directory. So if you have an override installed, they may not go where you expect. Alternatively, you could turn on Debug logging and look through the GameLogFull.txt to see the name of requested portrait directories.   
+
+<b>C. Creating your own Portrait Pak</b>
+
+If you put together your own cool portrait collection under "πpcPortraits" and wish to share with others, you can do so. (Though make sure you get permission from image authors or at a minimum give credit). 
+
+1. Create a throw-away temporary directory on your desktop by right clicking the background and selecting "New -> Folder". Name it whatever you want.
+2. Open the temporary folder you created on your desktop by double clicking on it.
+3. Right click the background and select "New Folder". Name the new folder "Pathfinder Wrath Of The Righteous"
+4. Open the new "Pathfinder Wrath Of The Righteous" temportary folder. 
+5. Right click the background and select "New Folder", name the inner folder "Portraits". 
+6. Right click the background (again) and select "New Folder", name the inner folder "Modifications".
+7. Open the inner "Modification" folder, right click the background and select -> "New" -> "Text Document"
+8. Name the Text Document "CompanionPortraitEnabler_Overrides.json"
+9. Open the CompanionPortraitEnabler_Overrides.json file and paste the following:
+
+    `{                                                                      `<br>
+    `                                                                       `<br>
+    `  "general": {                                                         `<br>
+    `    "Name": "NAME_OF_YOUR_PAK",                                        `<br>
+    `    "Website": "http://change.me.com/...",                             `<br>
+    `    "Comments": "EXPLANATION OF PAK"                                   `<br>
+    `  },                                                                   `<br>
+    `  "portraitSettings": {                                                `<br>
+    `    "PortraitHome": "NAME_OF_YOUR_PAK",                                `<br>
+    `    "CreateMissingFolders": "False"                                    `<br>
+    `  }                                                                    `<br>
+    `}                                                                      `<br>
+
+10. Start -> Windows System -> File Explorer
+11. Click the URL\Location bar at the top, and paste:
+        
+    `%APPDATA%\..\LocalLow\Owlcat Games\Pathfinder Wrath Of The Righteous\Portraits`
+
+12. Scroll to the bottom and right click the folder "πpcPortraits" and select "Copy"
+
+13. Return to the temporary folder. Drill down into the "Portraits" sub-directory, right click the background and select "Paste"
+
+14. Right click the "πpcPortraits" Folder and rename it to the folder name you used for PortraitHome in the overrides file. For example: "NAME_OF_YOUR_PAK". 
+
+15. <i>Optional</i> Open up the renamed folder and remove anything you do not want to include in your pack like empty folders, work files, etc... 
+
+16. Within your tmp directory, right click the base folder "Pathfinder Wrath Of The Righteous" ->  7-Zip -> Add to "Pathfinder Wrath Of The Righteous.7z". 
+
+17. Rename Pathfinder Wrath Of The Righteous.7z to "NAME_OF_YOUR_PAK.7z". 
+
+18. Test by installing on your own machine:
+
+    * Click the URL\Location bar at the top, and paste:
+        
+        %APPDATA%\..\LocalLow\Owlcat Games\
+
+    * Paste a copy of your pak.7z to the directory, right click and select "Extract Here". 
+
+19) Start up the game and confirm you see your portraits. 
+
+20) Upload it somewhere to share. If you upload to nexusmods make sure to mark CPE as a dependency. That way your pack will show up when people look at the Requirements section of CPE and see all mods that require/use it. 
+
 <a id="BodyJsonFormat"/>
 <hr>
-<h3>VI. Body.json files</h3>
+<h3>VII. Body.json files</h3>
 <hr>
 
 I think people learn best from examples, so lets start with a fully populated Body.json file:
@@ -705,7 +835,7 @@ If you want a portrait pak that allows nudity, define minimalAppearance without 
 
 <a id="RuleJsonFormat"/>
 <hr>
-<h3>VII. Rule.json files</h3>
+<h3>VIII. Rule.json files</h3>
 <hr>
 
 <b>A. Example</b>
@@ -857,7 +987,7 @@ With bodies, I tend to just make additional rules as the body.json files are sma
 
 <a id="RuleProperties"/>
 <hr>
-<h3>VIII. Rule Properties</h3>
+<h3>IX. Rule Properties</h3>
 <hr>
 Here is a general listing of the available properties. For a full detail of what each is and its value possibilities, see the appendix<br>
 <br>
@@ -1115,3 +1245,33 @@ Here is a general listing of the available properties. For a full detail of what
     * KNOWN_QUESTS
 * Dialog
 * Area
+
+<a id="Uninstall"/>
+<hr>
+<h3>X. Uninstall</h3>
+<hr>
+
+When you remove CPE, save games made while CPE was installed may still have portraits pointing at external folders. This only happens when Portrait Paks containing rules were installed. To sanitize/salvage a save that is pointing to external portraits, Edit the Settings for CompanionPortraitEnabler and set "UninstallMode" to "True". With that setting in place, load up any games you wish to salvage and resave them. In UninstallMode, CPE will relink portraits back to their original values upon load. 
+
+Once you have salvaged and save games you wish to continue, you can proceed to remove the mod files.
+
+1. Start -> Windows System -> File Explorer
+
+2. Click the URL bar at the top, and paste:
+        
+    `%APPDATA%/../LocalLow/Owlcat Games/Pathfinder Wrath Of The Righteous/Portraits/Modifications `
+
+3. Remove the directory: CompanionPortraitEnabler
+
+4. Delete the file:      CompanionPortraitEnabler_Settings.json
+5. Delete the file:      CompanionPortraitEnabler_Overrides.json (If it exists)
+
+6. (Optional)
+
+     a. Click the URL bar at the top, and paste:
+        
+        %APPDATA%/../LocalLow/Owlcat Games/Pathfinder Wrath Of The Righteous/Portraits/Portraits
+
+     b. Delete the directory: (typically at the bottom)
+
+        "πpcPortraits"
