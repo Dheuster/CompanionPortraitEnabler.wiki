@@ -833,7 +833,7 @@ In other words, you only need to define a standardOutfit and the other two outfi
 
 If you want a portrait pak that allows nudity, define minimalAppearance without underwear. Note that CPE will add undergarments by default as the "avoidNudity" setting is true by default. So omitting underwear is simply giving users control over what they are comfortable seeing. You can also choose to take that choice away from them by including underwear in your minimalOutfit for all or some of the companions. For example, in Attractive Companions for CPE, I included underwear for Ember as the mod portrays her as a little girl, but I omit underwear/allow nudity for everyone else. 
 
-<b>Q:</b> <i>How do I obtain/create/update a body.json file?</i>
+<b>Q:</b> <i>How do I obtain assetIds?</i>
 
 When you save, load or transition between areas, CPE saves off snapshots of game resources to the directory:
 
